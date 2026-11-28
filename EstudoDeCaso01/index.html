@@ -1,16 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DevTech Academy</title><script src="app.js" defer></script></head>
-<body>
-<h1>Cadastro de alunos</h1>
-<form id="formulario">
-<p><label>Nome: <input name="nome" type="text" required></label></p>
-<p><label>Idade: <input name="idade" type="number" min="1" step="1" required></label></p>
-<p><label>Curso: <select name="curso"><option>JavaScript</option><option>Python</option><option>Java</option></select></label></p>
-<p><label>Nota final: <input name="notaFinal" type="number" min="0" max="10" step="0.01" required></label></p>
-<button id="salvar" type="button">Cadastrar</button><button id="cancelar" type="button">Cancelar edição</button>
-</form>
-<h2>Alunos cadastrados</h2>
-<table border="1"><thead><tr><th>Nome</th><th>Idade</th><th>Curso</th><th>Nota final</th><th>Ações</th></tr></thead><tbody id="alunos"></tbody></table>
-<h2>Relatórios</h2><section id="relatorios" aria-live="polite"></section>
-</body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevTech Academy | Cadastro de alunos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <script src="app.js" defer></script>
+</head>
+<body class="bg-light">
+  <main class="container py-4 py-md-5">
+    <header class="rounded-4 bg-primary text-white p-4 p-md-5 mb-4 shadow-sm">
+      <span class="badge text-bg-light text-primary mb-3">DevTech Academy</span>
+      <h1 class="display-6 fw-bold mb-2">Cadastro de alunos</h1>
+      <p class="lead mb-0">Cadastre alunos, acompanhe as notas e consulte os relatórios da turma.</p>
+    </header>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <section class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <h2 class="h4 mb-4">Dados do aluno</h2>
+            <form id="formulario">
+              <div class="mb-3">
+                <label class="form-label" for="nome">Nome</label>
+                <input class="form-control" id="nome" name="nome" type="text" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="idade">Idade</label>
+                <input class="form-control" id="idade" name="idade" type="number" min="1" step="1" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="curso">Curso</label>
+                <select class="form-select" id="curso" name="curso">
+                  <option>JavaScript</option>
+                  <option>Python</option>
+                  <option>Java</option>
+                </select>
+              </div>
+              <div class="mb-4">
+                <label class="form-label" for="notaFinal">Nota final</label>
+                <input class="form-control" id="notaFinal" name="notaFinal" type="number" min="0" max="10" step="0.01" required>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-primary flex-fill" id="salvar" type="button">Cadastrar</button>
+                <button class="btn btn-outline-secondary flex-fill" id="cancelar" type="button">Cancelar edição</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-7">
+        <section class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+              <h2 class="h4 mb-0">Alunos cadastrados</h2>
+              <span class="badge text-bg-primary">Turma</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr><th scope="col">Nome</th><th scope="col">Idade</th><th scope="col">Curso</th><th scope="col">Nota final</th><th scope="col">Ações</th></tr>
+                </thead>
+                <tbody id="alunos"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="card border-0 shadow-sm mt-4">
+          <div class="card-body p-4">
+            <h2 class="h4 mb-3">Relatórios</h2>
+            <div id="relatorios" class="vstack gap-2" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
