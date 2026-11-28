@@ -80,9 +80,11 @@ function renderizar() {
       linha.appendChild(td);
     });
     const acoes = document.createElement('td');
+    acoes.className = 'text-nowrap';
     ['Editar', 'Excluir'].forEach(acao => {
       const botao = document.createElement('button');
       botao.type = 'button';
+      botao.className = acao === 'Editar' ? 'btn btn-outline-success btn-sm me-2' : 'btn btn-outline-danger btn-sm';
       botao.textContent = acao;
       botao.onclick = function () {
         if (acao === 'Editar') editar(indice);
@@ -100,21 +102,134 @@ function gerarRelatorios() {
   const acima = funcionarios.filter(funcionario => funcionario.salario > 5000);
   const media = funcionarios.length
     ? moeda.format(funcionarios.reduce((soma, funcionario) => soma + funcionario.salario, 0) / funcionarios.length)
-    : 'Sem funcionários cadastrados';
-  const cargos = [...new Set(funcionarios.map(funcionario => funcionario.cargo))];
-  const nomes = funcionarios.map(funcionario => funcionario.nome.toLocaleUpperCase('pt-BR'));
-  const linhas = [
-    'Salário maior que R$ 5.000: ' + (acima.map(funcionario => funcionario.toString()).join('; ') || 'Nenhum'),
-    'Média salarial: ' + media,
-    'Cargos únicos: ' + (cargos.join(', ') || 'Nenhum'),
-    'Nomes em maiúsculo: ' + (nomes.join(', ') || 'Nenhum')
-  ];
+    : 'Sem dados';
+  const cargos = [...new Set(funcionarios.map(funcionario => funcionario.cargo))]
+    .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const nomes = funcionarios
+    .map(funcionario => funcionario.nome.toLocaleUpperCase('pt-BR'))
+    .sort((a, b) => a.localeCompare(b, 'pt-BR'));
   const saida = document.getElementById('relatorios');
+
   saida.replaceChildren();
-  linhas.forEach(texto => {
-    const p = document.createElement('p');
-    p.textContent = texto;
-    saida.appendChild(p);
-  });
+
+  const indicadores = document.createElement('div');
+  indicadores.className = 'row g-3';
+  saida.appendChild(indicadores);
+
+  function adicionarIndicador(rotulo, valor) {
+    const coluna = document.createElement('div');
+    coluna.className = 'col-sm-4';
+
+    const cartao = document.createElement('div');
+    cartao.className = 'card h-100 border-0 bg-light';
+
+    const corpo = document.createElement('div');
+    corpo.className = 'card-body py-3';
+
+    const titulo = document.createElement('p');
+    titulo.className = 'small text-secondary mb-1';
+    titulo.textContent = rotulo;
+
+    const resultado = document.createElement('p');
+    resultado.className = 'h5 mb-0';
+    resultado.textContent = valor;
+
+    corpo.append(titulo, resultado);
+    cartao.appendChild(corpo);
+    coluna.appendChild(cartao);
+    indicadores.appendChild(coluna);
+  }
+
+  adicionarIndicador('Salários acima de R$ 5.000', acima.length);
+  adicionarIndicador('Média salarial', media);
+  adicionarIndicador('Cargos diferentes', cargos.length);
+
+  const listas = document.createElement('div');
+  listas.className = 'vstack gap-2';
+  saida.appendChild(listas);
+
+  function criarDetalhe(titulo) {
+    const detalhe = document.createElement('details');
+    detalhe.className = 'border rounded-3 px-3 py-2';
+
+    const resumo = document.createElement('summary');
+    resumo.className = 'fw-semibold';
+    resumo.textContent = titulo;
+
+    detalhe.appendChild(resumo);
+    return detalhe;
+  }
+
+  const detalheSalarios = criarDetalhe('Funcionários com salário acima de R$ 5.000 (' + acima.length + ')');
+  const listaSalarios = document.createElement('ul');
+  listaSalarios.className = 'list-group list-group-flush mt-2';
+
+  if (acima.length) {
+    acima.forEach(funcionario => {
+      const item = document.createElement('li');
+      item.className = 'list-group-item px-0 d-flex flex-wrap justify-content-between gap-2';
+
+      const nome = document.createElement('span');
+      nome.className = 'fw-medium';
+      nome.textContent = funcionario.nome;
+
+      const info = document.createElement('small');
+      info.className = 'text-secondary';
+      info.textContent = 'Cargo: ' + funcionario.cargo + ' | Salário: ' + moeda.format(funcionario.salario);
+
+      item.append(nome, info);
+      listaSalarios.appendChild(item);
+    });
+  } else {
+    const item = document.createElement('li');
+    item.className = 'list-group-item px-0 text-secondary';
+    item.textContent = 'Nenhum funcionário acima de R$ 5.000.';
+    listaSalarios.appendChild(item);
+  }
+
+  detalheSalarios.appendChild(listaSalarios);
+  listas.appendChild(detalheSalarios);
+
+  const detalheCargos = criarDetalhe('Cargos sem repetição (' + cargos.length + ')');
+  const listaCargos = document.createElement('ul');
+  listaCargos.className = 'list-group list-group-flush mt-2';
+
+  if (cargos.length) {
+    cargos.forEach(cargo => {
+      const item = document.createElement('li');
+      item.className = 'list-group-item px-0';
+      item.textContent = cargo;
+      listaCargos.appendChild(item);
+    });
+  } else {
+    const item = document.createElement('li');
+    item.className = 'list-group-item px-0 text-secondary';
+    item.textContent = 'Nenhum cargo cadastrado.';
+    listaCargos.appendChild(item);
+  }
+
+  detalheCargos.appendChild(listaCargos);
+  listas.appendChild(detalheCargos);
+
+  const detalheNomes = criarDetalhe('Nomes em maiúsculo (' + nomes.length + ')');
+  const listaNomes = document.createElement('ol');
+  listaNomes.className = 'list-group list-group-numbered list-group-flush mt-2';
+
+  if (nomes.length) {
+    nomes.forEach(nome => {
+      const item = document.createElement('li');
+      item.className = 'list-group-item px-0';
+      item.textContent = nome;
+      listaNomes.appendChild(item);
+    });
+  } else {
+    const item = document.createElement('li');
+    item.className = 'list-group-item px-0 text-secondary';
+    item.textContent = 'Nenhum funcionário cadastrado.';
+    listaNomes.appendChild(item);
+  }
+
+  detalheNomes.appendChild(listaNomes);
+  listas.appendChild(detalheNomes);
 }
 renderizar();

@@ -11,6 +11,7 @@ Sistema de gestão de funcionários de uma startup de tecnologia, desenvolvido c
 - Calcular a média salarial.
 - Exibir os cargos sem repetição.
 - Mostrar os nomes dos funcionários em maiúsculo.
+- Exibir indicadores resumidos e listas expansíveis nos relatórios.
 
 ## Etapas do projeto
 
@@ -24,9 +25,12 @@ Cada etapa é registrada em um commit para acompanhar a evolução do código.
 ## Tecnologias
 
 - HTML
+- Bootstrap 5.3.9 (via CDN)
 - JavaScript
 - Docker e Docker Compose
 - Git e GitHub
+
+O Bootstrap é carregado pelo CDN. A formatação da página depende de internet no navegador.
 
 ## Como executar
 
@@ -68,8 +72,8 @@ git log --oneline
 
 ## Arquivos do projeto
 
-- `index.html`: define o formulário de cadastro, a tabela de funcionários e a seção de relatórios.
-- `app.js`: implementa a classe Funcionario, o cadastro, a edição, a exclusão e os relatórios.
+- `index.html`: define o formulário de cadastro, a tabela de funcionários e a seção de relatórios com Bootstrap.
+- `app.js`: implementa a classe Funcionario, o cadastro, a edição, a exclusão e os relatórios resumidos e expansíveis.
 - `Dockerfile`: define a imagem com Nginx que disponibiliza os arquivos HTML e JavaScript no navegador.
 - `compose.yaml`: configura a construção e a execução do container, disponibilizando o sistema na porta 8080.
 - `README.md`: apresenta o projeto e explica como executá-lo e consultar seu histórico de versões.
